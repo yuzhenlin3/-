@@ -1,0 +1,16 @@
+元素碰碰樂 V4.0 測試紀錄（含起手牌限制修正）
+日期：2026-12-08
+
+[PASS] 遊戲規則單元測試：15 項通過，包含起手三張不得全部相同、完整牌數保留、炸彈轉移後立即勝利與接收者後續回合順序。
+[PASS] 起手牌隨機測試：500 組隨機種子（3 人與 4 人交替），所有玩家均取得 3 張非炸彈牌，沒有任何玩家起手三張相同元素。
+[PASS] 起手牌總數驗證：重新發牌後，牌堆、手牌與棄牌區合計仍完整保留 40 張牌，各牌種數量不變。
+[PASS] Python 語法編譯：app.py、game/engine.py。
+[PASS] JavaScript 語法檢查：static/app.js、static/scene3d.js（node --check）。
+[PASS] HTML 基本解析：templates/index.html。
+
+[NOT RUN] Flask API 測試：執行環境未安裝 Flask。嘗試 pip install Flask 時套件索引 DNS 解析失敗；test_api.py 因依賴缺失而跳過。
+[BLOCKED] Chromium/Playwright 瀏覽器冒煙測試：本機測試伺服器頁面導航回報 ERR_BLOCKED_BY_ADMINISTRATOR，無法操作 UI。
+[NOT VERIFIED] Three.js WebGL 場景、角色模型實際顯示、粒子/卡牌動畫、音效、攝影機互動。
+[NOT VERIFIED] Windows Chrome 完整遊玩及 Render 部署。
+
+說明：程式語法檢查與規則引擎測試通過，不代表未執行的 Flask、瀏覽器、WebGL 或部署測試通過。請在具備 Flask 依賴及一般 Chrome 環境的電腦依 README.md 完成實機驗證。
